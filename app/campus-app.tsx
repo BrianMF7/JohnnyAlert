@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { DemoReport, ReportForm } from "@/lib/concurrency/types";
+import { HALLS } from "@/lib/halls";
 import Mapboxspot from "./mapboxspot";
 
 type Category = "Use caution" | "Unverified" | "Maintenance";
@@ -230,8 +231,8 @@ export function CampusApp() {
   }
 
   function publishReport() {
-    if (form.title.trim() === "" || form.place.trim() === "" || form.detail.trim() === "") {
-      setError("Add a title, a place, and what happened.");
+    if (form.place === "" || form.title.trim() === "" || form.detail.trim() === "") {
+      setError("Choose a campus building, add a title, and describe what happened.");
       return;
     }
     setError("");
@@ -629,12 +630,16 @@ function SubmitForm(props: {
       <label className="flex flex-col gap-[6px] text-[13px] text-[#65736d]">
         Location
         <span className="rounded-[12px] bg-[#eef6ef] px-[12px] py-[10px]">
-          <input
+          <select
             value={props.form.place}
             onChange={function (event) { props.onChange({ place: event.target.value }); }}
-            placeholder="Near a campus building"
             className="h-[36px] w-full bg-transparent text-[14px] font-semibold text-[#172823] outline-none"
-          />
+          >
+            <option value="">Choose a building</option>
+            {HALLS.map(function (hall) {
+              return <option key={hall.name} value={hall.name}>{hall.name}</option>;
+            })}
+          </select>
           <span className="block text-[12px] text-[#65736d]">Demo location • precise GPS not shared</span>
         </span>
       </label>

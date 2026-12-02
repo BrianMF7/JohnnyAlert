@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useInsertionEffect, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { groupByHall, type Hall } from "@/lib/halls";
@@ -104,7 +104,9 @@ export default function Mapboxspot(props: {
   const onOpenRef = useRef(props.onOpen);
   const [ready, setReady] = useState(false);
   const mytoken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
-  onOpenRef.current = props.onOpen;
+  useInsertionEffect(function () {
+    onOpenRef.current = props.onOpen;
+  });
 
   useEffect(function () {
     if (!mapdiv.current || !mytoken || mapRef.current) return;
