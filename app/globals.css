@@ -4,3 +4,8 @@ body {
   background: #ffffff;
   color: #172823;
 }
+
+/*Keep the mapbox credit above the bottom captions */
+.mapboxgl-ctrl-bottom-right {
+  bottom: 34px;
+}

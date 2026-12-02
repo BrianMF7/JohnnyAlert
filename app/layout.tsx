@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-//Hello this is the font for the whole page
+//Font for the whole page
 const  campusfont = Inter({
   subsets: ["latin"],
 });
@@ -18,4 +18,4 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="m-0  bg-white  text-[#172823]">{children}</body>
     </html>
   );
-}
+        }

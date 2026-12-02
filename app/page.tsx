@@ -1,4 +1,6 @@
-//Hello this page is the desktop campus map screen
+//This page is the desktop campus map screen
+
+import Mapboxspot from "./mapboxspot";
 
 type  onereport = {
   title: string;
@@ -11,7 +13,7 @@ type  onereport = {
   showarrow: boolean;
 };
 
-//Hello fake reports for now
+//Mock data for now
 const  reportlist: onereport[] = [
   {
     title: "Slippery walkway",
@@ -19,30 +21,30 @@ const  reportlist: onereport[] = [
     when: "5 min ago  •  Community report",
     status: "Use caution",
     statuscolor: "text-[#86500c]",
-    iconbg: "bg-[#fff3db]",
+         iconbg: "bg-[#fff3db]",
     iconfile: "/icons/alert.svg",
     showarrow: true,
-  },
+         },
   {
     title: "Bicycle reported missing",
     place: "St. Augustine Hall",
     when: "18 min ago  •  Community report",
     status: "Unverified",
-    statuscolor: "text-[#86500c]",
-    iconbg: "bg-[#fff3db]",
+      statuscolor: "text-[#86500c]",
+          iconbg: "bg-[#fff3db]",
     iconfile: "/icons/alert.svg",
     showarrow: false,
-  },
-  {
+        },
+        {
     title: "Path light not working",
     place: "St. Albert Hall",
     when: "34 min ago  •  Community report",
-    status: "Maintenance",
+          status: "Maintenance",
     statuscolor: "text-[#c92338]",
     iconbg: "bg-[#fff0f2]",
     iconfile: "/icons/wrenchpin.svg",
     showarrow: false,
-  },
+      },
 ];
 
 function ReportCard(props: { item: onereport }) {
@@ -60,29 +62,29 @@ function ReportCard(props: { item: onereport }) {
       <span className="min-w-0  flex-1">
         <span className="block  text-[15px]  font-semibold  leading-[21px]  text-[#172823]">
           {item.title}
-        </span>
-        <span className="mt-[4px]  block  text-[13px]  leading-[18px]  text-[#65736d]">
+                  </span>
+                <span className="mt-[4px]  block  text-[13px]  leading-[18px]  text-[#65736d]">
           {item.place}
         </span>
         <span className="mt-[5px]  block  text-[11px]  leading-[15px]  text-[#65736d]">
           {item.when}
-        </span>
+                </span>
         <span className={"mt-[5px]  block  text-[11px]  font-medium  leading-[15px]  " + item.statuscolor}>
           {item.status}
         </span>
-      </span>
+                </span>
 
       {item.showarrow ? (
         <img src="/icons/chevron.svg" alt="" width={18} height={18} className="mt-[4px]" />
       ) : null}
     </button>
   );
-}
+    }
 
 export default function Home() {
   return (
     <main className="flex  min-h-screen  min-w-[1440px]  flex-col  bg-white">
-      {/* Hello top bar */}
+      {/*Top bar */}
       <header className="flex  h-[88px]  items-center  border-b  border-[#e1e7e3]  px-[28px]">
         <div className="flex  h-[40px]  w-[40px]  items-center  justify-center  rounded-[12px]  bg-[#c92338]">
           <img src="/icons/shield.svg" alt="" width={24} height={24} />
@@ -109,7 +111,7 @@ export default function Home() {
           <span className="text-[13px]  font-medium  text-[#65736d]">Emergency? Call 911</span>
         </a>
 
-        {/* Hello this button does not go anywhere yet */}
+        {/* Button doesn't go anywhere yet */}
         <button
           type="button"
           className="ml-[16px]  h-[48px]  w-[180px]  rounded-[14px]  bg-[#c92338]  text-[15px]  font-semibold  text-white"
@@ -119,7 +121,7 @@ export default function Home() {
       </header>
 
       <div className="flex  min-h-0  flex-1">
-        {/* Hello the skinny menu on the left */}
+        {/* Menu on the left */}
         <nav className="flex  w-[80px]  flex-col  items-center  border-r  border-[#e1e7e3]  py-[28px]">
           <div className="flex  h-[64px]  w-[48px]  flex-col  items-center  justify-center  rounded-[12px]  bg-[#fff0f2]">
             <img src="/icons/map.svg" alt="" width={24} height={24} />
@@ -142,7 +144,7 @@ export default function Home() {
           </a>
         </nav>
 
-        {/* Hello the list of reports */}
+        {/*List of reports */}
         <section className="flex  w-[400px]  flex-col  gap-[20px]  border-r  border-[#e1e7e3]  p-[28px]">
           <div>
             <h1 className="text-[28px]  font-bold  leading-[41px]  text-[#172823]">
@@ -185,23 +187,23 @@ export default function Home() {
           </p>
         </section>
 
-        {/* Hello empty spot for openstreetmap or another map api */}
-        <section className="relative  min-h-[872px]  flex-1  bg-[#ecf1eb]">
-          <div className="flex  h-full  items-center  justify-center">
-            <p className="text-[13px]  text-[#65736d]">map api goes here</p>
+        {/*Mapbox 3d map, cards sit on top */}
+        <section className="relative  min-h-[872px]  flex-1  overflow-hidden  bg-[#ecf1eb]">
+          <div className="absolute  inset-0">
+            <Mapboxspot />
           </div>
 
-          <div className="absolute  left-[24px]  top-[24px]  h-[68px]  w-[292px]  rounded-[14px]  bg-white  px-[16px]  py-[11px]">
+          <div className="pointer-events-none  absolute  left-[24px]  top-[24px]  z-10  h-[68px]  w-[292px]  rounded-[14px]  bg-white  px-[16px]  py-[11px]">
             <p className="text-[18px]  font-semibold  leading-[26px]  text-[#172823]">St. John’s University</p>
             <p className="text-[12px]  leading-[17px]  text-[#65736d]">Queens, New York</p>
           </div>
 
-          <div className="absolute  right-[24px]  top-[24px]  flex  h-[64px]  w-[48px]  flex-col  items-center  rounded-[14px]  bg-white  pt-[7px]">
+          <div className="pointer-events-none  absolute  right-[24px]  top-[24px]  z-10  flex  h-[64px]  w-[48px]  flex-col  items-center  rounded-[14px]  bg-white  pt-[7px]">
             <span className="text-[13px]  font-bold  leading-[19px]">N</span>
             <img src="/icons/northarrow.svg" alt="" width={20} height={20} />
           </div>
 
-          <div className="absolute  bottom-[62px]  left-[24px]  h-[80px]  w-[264px]  rounded-[14px]  bg-white  px-[16px]  py-[11px]">
+          <div className="pointer-events-none  absolute  bottom-[62px]  left-[24px]  z-10  h-[80px]  w-[264px]  rounded-[14px]  bg-white  px-[16px]  py-[11px]">
             <div className="flex  items-center  gap-[10px]">
               <span className="h-[10px]  w-[10px]  rounded-full  bg-[#86500c]" />
               <span className="text-[12px]  font-medium">Community report</span>
@@ -212,10 +214,10 @@ export default function Home() {
             </div>
           </div>
 
-          <p className="absolute  bottom-[18px]  left-[24px]  text-[11px]  text-[#65736d]">
+          <p className="pointer-events-none  absolute  bottom-[18px]  left-[24px]  z-10  text-[11px]  text-[#65736d]">
             Simplified campus map • Not for navigation
           </p>
-          <p className="absolute  bottom-[18px]  right-[24px]  text-[10px]  text-[#65736d]">
+          <p className="pointer-events-none  absolute  bottom-[18px]  right-[24px]  z-10  text-[10px]  text-[#65736d]">
             Based on St. John’s University campus map
           </p>
         </section>
