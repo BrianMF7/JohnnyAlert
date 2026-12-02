@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { DemoReport, ReportForm } from "@/lib/concurrency/types";
+import { HALLS, hallFor } from "@/lib/halls";
 import Mapboxspot from "./mapboxspot";
 
 type Category = "Use caution" | "Unverified" | "Maintenance";
@@ -18,11 +19,15 @@ type CampusReport = {
   iconBg: string;
   iconFile: string;
   how: "button" | "map";
+  lat?: number;
+  lng?: number;
 };
 
 type DemoDraft = ReportForm & {
   detail: string;
   category: Category;
+  lat?: number;
+  lng?: number;
 };
 
 const CAMPUS: DemoDraft[] = [
@@ -109,6 +114,8 @@ function toReport(draft: DemoDraft, id: string, when: string): CampusReport {
     detail: draft.detail.trim(),
     when,
     how: draft.how,
+    lat: draft.lat,
+    lng: draft.lng,
     ...look(draft.category),
   };
 }
@@ -160,6 +167,22 @@ export function CampusApp() {
   const [justPosted, setJustPosted] = useState<CampusReport | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [pickingLocation, setPickingLocation] = useState(false);
+
+  const mapReports = useMemo(function () {
+    return reports.map(function (item) {
+      return {
+        id: item.id,
+        title: item.title,
+        place: item.place,
+        status: item.status,
+        pin: item.status === "Maintenance" ? "#c92338" : "#86500c",
+        iconFile: item.iconFile,
+        lat: item.lat,
+        lng: item.lng,
+      };
+    });
+  }, [reports]);
 
   function openReport(item: CampusReport) {
     setSelected(item);
@@ -230,8 +253,8 @@ export function CampusApp() {
   }
 
   function publishReport() {
-    if (form.title.trim() === "" || form.place.trim() === "" || form.detail.trim() === "") {
-      setError("Add a title, a place, and what happened.");
+    if (form.place === "" || form.title.trim() === "" || form.detail.trim() === "") {
+      setError("Choose a campus building, add a title, and describe what happened.");
       return;
     }
     setError("");
@@ -242,6 +265,7 @@ export function CampusApp() {
     setJustPosted(saved);
     setSelected(saved);
     setScreen("published");
+    setPickingLocation(false);
     setForm({ title: "", place: "", how: "button", category: "Maintenance", detail: "" });
   }
 
@@ -256,7 +280,7 @@ export function CampusApp() {
   }
 
   return (
-    <main className="flex min-h-screen min-w-[1440px] flex-col bg-white">
+    <main className="flex min-h-screen flex-col bg-white">
       <header className="flex h-[88px] items-center border-b border-[#e1e7e3] px-[28px]">
         <div className="flex h-[40px] w-[40px] items-center justify-center rounded-[12px] bg-[#c92338]">
           <img src="/icons/shield.svg" alt="" width={24} height={24} />
@@ -331,8 +355,19 @@ export function CampusApp() {
             <SubmitForm
               form={form}
               error={error}
-              onChange={function (patch) { setForm(function (current) { return { ...current, ...patch }; }); }}
-              onCancel={function () { setError(""); setScreen("list"); }}
+              pickingLocation={pickingLocation}
+              pinnedLngLat={form.lng !== undefined && form.lat !== undefined ? [form.lng, form.lat] : undefined}
+              onChange={function (patch) {
+                if (patch.place !== undefined) {
+                  const hall = hallFor(patch.place ?? "");
+                  setForm(function (current) { return { ...current, ...patch, lat: hall?.lat, lng: hall?.lng }; });
+                  setPickingLocation(false);
+                } else {
+                  setForm(function (current) { return { ...current, ...patch }; });
+                }
+              }}
+              onCancel={function () { setError(""); setPickingLocation(false); setScreen("list"); }}
+              onTogglePick={function () { setPickingLocation(function (v) { return !v; }); }}
               onSubmit={publishReport}
             />
           ) : null}
@@ -364,22 +399,18 @@ export function CampusApp() {
         <section className="relative min-h-0 flex-1 bg-[#ecf1eb]">
           <div className="absolute inset-0">
             <Mapboxspot
-              reports={reports.map(function (item) {
-                return {
-                  id: item.id,
-                  title: item.title,
-                  place: item.place,
-                  status: item.status,
-                  pin: item.status === "Maintenance" ? "#c92338" : "#86500c",
-                  iconFile: item.iconFile,
-                };
-              })}
+              reports={mapReports}
               selectedId={selected ? selected.id : null}
               onOpen={function (id) {
                 const item = reports.find(function (report) {
                   return report.id === id;
                 });
                 if (item) openReport(item);
+              }}
+              pickMode={screen === "submit" && pickingLocation && Boolean(form.place)}
+              pickLngLat={form.lng !== undefined && form.lat !== undefined ? [form.lng, form.lat] : undefined}
+              onPickLocation={function (lng, lat) {
+                setForm(function (prev) { return { ...prev, lng, lat }; });
               }}
             />
           </div>
@@ -584,8 +615,11 @@ function Details(props: { item: CampusReport; onBack: () => void }) {
 function SubmitForm(props: {
   form: DemoDraft;
   error: string;
+  pickingLocation: boolean;
+  pinnedLngLat?: [number, number];
   onChange: (patch: Partial<DemoDraft>) => void;
   onCancel: () => void;
+  onTogglePick: () => void;
   onSubmit: () => void;
 }) {
   return (
@@ -629,12 +663,30 @@ function SubmitForm(props: {
       <label className="flex flex-col gap-[6px] text-[13px] text-[#65736d]">
         Location
         <span className="rounded-[12px] bg-[#eef6ef] px-[12px] py-[10px]">
-          <input
+          <select
             value={props.form.place}
             onChange={function (event) { props.onChange({ place: event.target.value }); }}
-            placeholder="Near a campus building"
             className="h-[36px] w-full bg-transparent text-[14px] font-semibold text-[#172823] outline-none"
-          />
+          >
+            <option value="">Choose a building</option>
+            {HALLS.map(function (hall) {
+              return <option key={hall.name} value={hall.name}>{hall.name}</option>;
+            })}
+          </select>
+          {props.form.place ? (
+            <button
+              type="button"
+              onClick={props.onTogglePick}
+              className="mt-[6px] text-[12px] font-medium text-[#2868c6]"
+            >
+              {props.pickingLocation ? "✓ Dragging pin on map — drag to adjust" : "Drop a precise pin →"}
+            </button>
+          ) : null}
+          {props.pinnedLngLat ? (
+            <span className="mt-[4px] block text-[11px] text-[#65736d]">
+              Pinned: {props.pinnedLngLat[1].toFixed(5)}, {props.pinnedLngLat[0].toFixed(5)}
+            </span>
+          ) : null}
           <span className="block text-[12px] text-[#65736d]">Demo location • precise GPS not shared</span>
         </span>
       </label>
