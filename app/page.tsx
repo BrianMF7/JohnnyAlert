@@ -7,6 +7,7 @@
 
 import { CampusApp } from "./campus-app";
 
+//Brian: This is the home page i started
 export default function Home() {
   return <CampusApp />;
 }

@@ -7,6 +7,7 @@ const  campusfont = Inter({
   subsets: ["latin"],
 });
 
+//Brian set the tab name to campus watch
 export const metadata: Metadata = {
   title: "Campus watch",
   description: "See what is happening on the Queens campus",

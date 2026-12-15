@@ -12,6 +12,7 @@ import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { groupByHall, type Hall } from "@/lib/halls";
 
+//Brian: This is where the map opens on st johns queens
 const stjohnsspot: [number, number] = [-73.7948, 40.7219];
 
 export type MapReport = {
@@ -137,6 +138,7 @@ export default function Mapboxspot(props: {
   useEffect(function () {
     if (!mapdiv.current || !mytoken || mapRef.current) return;
 
+    //Brian: I added the mapbox map, tilted with 3d buildings
     const campusmap = new mapboxgl.Map({
       container: mapdiv.current,
       accessToken: mytoken,
@@ -161,6 +163,7 @@ export default function Mapboxspot(props: {
       setReady(true);
     });
 
+    //Brian: I remove the map when you leave the page
     return function () {
       campusmap.remove();
       mapRef.current = null;
@@ -287,6 +290,7 @@ export default function Mapboxspot(props: {
     };
   }, [props.pickMode, props.pickLngLat, ready]);
 
+  //Brian: This is for if case where if theres no mapbox token, show this instead of the map
   if (!mytoken) {
     return (
       <div className="flex h-full items-center justify-center">
