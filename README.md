@@ -1,4 +1,6 @@
 <!--
+Joshua
+
 package.json lists what the app needs and the commands we can run. I added
 npm run threads to run the three-report demo in the terminal and set the
 local app to start on port 3000.

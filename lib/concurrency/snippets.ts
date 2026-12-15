@@ -1,5 +1,9 @@
-// I wrote this to pull short pieces out of the demo code so we can show
-// the actual lines that make reports get lost or stuck, and how we fix it.
+/*
+ * Joshua
+ *
+ * I wrote this to pull short pieces out of the demo code so we can show
+ * the actual lines that make reports get lost or stuck, and how we fix it.
+ */
 
 import fs from "node:fs";
 import path from "node:path";

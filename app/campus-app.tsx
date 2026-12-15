@@ -1,6 +1,10 @@
-// This is the main screen with the campus map and the report form.
-// I hooked up the form so a submitted report gets a pin. I also added
-// the demo that shows what happens when three reports come in at once.
+/*
+ * Joshua
+ *
+ * This is the main screen with the campus map and the report form.
+ * I hooked up the form so a submitted report gets a pin. I also added
+ * the demo that shows what happens when three reports come in at once.
+ */
 
 "use client";
 
