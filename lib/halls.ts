@@ -1,3 +1,7 @@
+// This file has the campus building names and where they go on the map.
+// I added a way to match a report to a building and give reports at the
+// same spot one pin.
+
 export type Hall = {
   name: string;
   lng: number;

@@ -1,3 +1,7 @@
+// This is what one student does when they send a report in the demo.
+// I wrote the cases where reports overwrite each other or get stuck waiting
+// on each other, and the fixes for both.
+
 // Three students submit a report at the same time.
 // They share the list of reports and the number of reports.
 

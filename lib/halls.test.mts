@@ -1,3 +1,6 @@
+// I wrote these checks to make sure a report finds the right building
+// and that the library and St. Augustine Hall share one pin.
+
 import { groupByHall, hallFor } from "./halls.ts";
 
 const library = hallFor("University Library");

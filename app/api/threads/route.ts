@@ -1,3 +1,7 @@
+// This is where the app sends the three reports for the demo.
+// I made it check that each report has what it needs, then run the demo
+// and send back which reports got saved.
+
 import { NextResponse } from "next/server";
 import { runAll, type ReportInput } from "@/lib/concurrency/run-demo";
 

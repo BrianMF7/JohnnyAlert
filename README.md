@@ -1,3 +1,17 @@
+<!--
+package.json lists what the app needs and the commands we can run. I added
+npm run threads to run the three-report demo in the terminal and set the
+local app to start on port 3000.
+package-lock.json records the exact packages npm installs. That file was
+updated when I was setting up the demo.
+
+On my earlier branches, I added a short browser script to app/layout.tsx,
+the file that wraps every page. That version isn't on main. I also made
+app/threads/page.tsx to explain why reports get lost or stuck, and
+app/threads/code-shot.tsx to show the lines of code next to the explanation.
+Those two files are on the code explanation branch.
+-->
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
