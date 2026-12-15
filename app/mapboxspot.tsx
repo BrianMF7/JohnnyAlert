@@ -1,3 +1,10 @@
+/*
+ * Joshua
+ *
+ * This file draws the campus map using Mapbox. I added the pins that show
+ * where reports came from. Click a pin to see the reports for that spot.
+ */
+
 "use client";
 
 import { useEffect, useInsertionEffect, useRef, useState } from "react";

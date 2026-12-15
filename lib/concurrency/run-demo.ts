@@ -1,3 +1,10 @@
+/*
+ * Joshua
+ *
+ * This file runs the demo. I start three workers, one for each student
+ * sending a report, and count what got saved after each run.
+ */
+
 // Three students submit one report each, four times.
 // Broken submit, fixed submit, stuck submit, unstuck submit.
 

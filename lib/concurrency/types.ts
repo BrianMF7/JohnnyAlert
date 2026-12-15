@@ -1,3 +1,10 @@
+/*
+ * Joshua
+ *
+ * This file says what goes in a demo report and what comes back after a run.
+ * I put that here so the app and the demo agree on what to send each other.
+ */
+
 export type ThreadNote = {
   id: number;
   message: string;
