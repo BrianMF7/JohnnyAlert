@@ -6,6 +6,22 @@
  * the demo that shows what happens when three reports come in at once.
  */
 
+/*
+ * Geovani Tzul
+ *
+ * I changed the building field from a free-text input to a dropdown so every
+ * report connects to a building the map already recognizes. I also added a
+ * "Drop a precise pin" button — once you pick a building, you can drag a blue
+ * dot on the map to mark an exact spot. I wrapped the report list that gets
+ * passed to the map in useMemo so typing in the form doesn't cause the map to
+ * redraw on every keystroke.
+ *
+ * useMemo — a React hook that skips recalculating a value until its inputs
+ *           actually change, instead of running again on every render.
+ * pickingLocation — the state flag that tracks whether the user is currently
+ *                   dragging the precise pin on the map.
+ */
+
 "use client";
 
 import { useMemo, useState } from "react";

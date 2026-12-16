@@ -6,6 +6,9 @@
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
+    // Geovani Tzul — added this so the halls test file can import halls.ts
+    // using an explicit .ts extension. TypeScript only allows this when noEmit
+    // is on, which was already set above.
     "allowImportingTsExtensions": true,
     "esModuleInterop": true,
     "module": "esnext",
