@@ -5,6 +5,23 @@
  * where reports came from. Click a pin to see the reports for that spot.
  */
 
+/*
+ * Geovani Tzul
+ *
+ * I split the report pins into two groups: reports that have exact coordinates
+ * get their own standalone marker at that spot, and the rest get grouped by
+ * building like before. I also added a draggable blue pick marker that appears
+ * when you're dropping a precise pin from the report form. When you stop
+ * dragging it, the new coordinates get sent back to the form. I also moved the
+ * onOpen callback assignment into useInsertionEffect to fix a React warning
+ * about updating a ref during render.
+ *
+ * useInsertionEffect — runs before the browser paints, used here so the ref
+ *                      always holds the latest callback without triggering a re-render.
+ * pickMode — a prop that tells the map to show the draggable pin instead of
+ *            just the report markers.
+ */
+
 "use client";
 
 import { useEffect, useInsertionEffect, useRef, useState } from "react";
